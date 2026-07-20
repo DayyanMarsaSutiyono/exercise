@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeriksaan Berat Kendaraan Overload</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container-login">
+        <div class="login-card">
+            <div class="logo-section">
+                <i class="fas fa-truck"></i>
+                <h1>SISTEM PEMERIKSAAN BERAT KENDARAAN</h1>
+                <p>Deteksi Overload & Rute Aman</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="form-section active">
+                <h2>Masuk Akun</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Masuk</button>
+                    <p class="toggle-form">Belum punya akun? <a href="#" onclick="toggleForm(event)">Daftar di sini</a></p>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="form-section">
+                <h2>Buat Akun Baru</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerName">Nama:</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email:</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password:</label>
+                        <input type="password" id="registerPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPasswordConfirm">Konfirmasi Password:</label>
+                        <input type="password" id="registerPasswordConfirm" name="password_confirm" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Daftar</button>
+                    <p class="toggle-form">Sudah punya akun? <a href="#" onclick="toggleForm(event)">Masuk di sini</a></p>
+                </form>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

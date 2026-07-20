@@ -1,0 +1,152 @@
+:root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #2563eb;
+    --danger: #ef4444;
+    --success: #16a34a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, sans-serif;
+    background: radial-gradient(circle at top left, #dbeafe 0%, transparent 40%),
+        linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+    color: var(--text);
+}
+
+.app-shell {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+header {
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.input-panel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: var(--surface);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.05);
+}
+
+.task-count {
+    margin-bottom: 12px;
+    color: var(--muted);
+}
+
+.tasks {
+    display: grid;
+    gap: 12px;
+}
+
+.task-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+}
+
+.task-card.completed {
+    opacity: 0.78;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+}
+
+.task-title {
+    margin: 0;
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+.task-title.completed {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-button:hover {
+    border-color: #cbd5e1;
+    color: var(--text);
+}
+
+@media (max-width: 600px) {
+    .task-card {
+        grid-template-columns: auto 1fr;
+    }
+
+    .task-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Pemeriksaan Berat Kendaraan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-truck"></i>
+                <h2>WeightCheck</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="dashboard" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li id="vehicleMenu"><a href="#" data-page="vehicles" class="nav-link"><i class="fas fa-car"></i> Kendaraan Saya</a></li>
+                <li><a href="#" data-page="check" class="nav-link"><i class="fas fa-weight"></i> Periksa Berat</a></li>
+                <li><a href="#" data-page="routes" class="nav-link"><i class="fas fa-map"></i> Rute Aman</a></li>
+                <li><a href="#" data-page="history" class="nav-link"><i class="fas fa-history"></i> Riwayat</a></li>
+                <li><a href="#" data-page="profile" class="nav-link"><i class="fas fa-user"></i> Profil</a></li>
+                <li><a href="#" onclick="logout()" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Keluar</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="user-info">
+                    <span id="userName">User</span>
+                    <span id="userType" class="user-badge"></span>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area">
+                
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page active">
+                    <h1>Dashboard</h1>
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-icon"><i class="fas fa-truck"></i></div>
+                            <div class="card-content">
+                                <h3>Total Kendaraan</h3>
+                                <p id="totalVehicles" class="card-value">0</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="card-content">
+                                <h3>Total Pemeriksaan</h3>
+                                <p id="totalChecks" class="card-value">0</p>
+                            </div>
+                        </div>
+                        <div class="card warning">
+                            <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="card-content">
+                                <h3>Status Overload</h3>
+                                <p id="overloadCount" class="card-value">0</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><i class="fas fa-map"></i></div>
+                            <div class="card-content">
+                                <h3>Rute Aman</h3>
+                                <p id="safeRoutesCount" class="card-value">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recent-checks">
+                        <h2>Pemeriksaan Terakhir</h2>
+                        <div id="recentChecksList"></div>
+                    </div>
+                </div>
+
+                <!-- Vehicles Page -->
+                <div id="vehiclesPage" class="page">
+                    <h1>Kendaraan Saya</h1>
+                    <button class="btn btn-primary" onclick="openVehicleModal()"><i class="fas fa-plus"></i> Tambah Kendaraan</button>
+                    <div id="vehiclesList" class="vehicles-grid"></div>
+                </div>
+
+                <!-- Check Weight Page -->
+                <div id="checkPage" class="page">
+                    <h1>Periksa Berat Kendaraan</h1>
+                    <div class="check-form-container">
+                        <div class="check-method-tabs">
+                            <button class="tab-btn active" data-method="vehicle">Pilih Kendaraan</button>
+                            <button class="tab-btn" data-method="plate">Masukkan Plat Nomor</button>
+                        </div>
+
+                        <!-- Method 1: Select Vehicle -->
+                        <div id="vehicleMethod" class="check-method active">
+                            <form id="checkVehicleForm">
+                                <div class="form-group">
+                                    <label for="vehicleSelect">Pilih Kendaraan:</label>
+                                    <select id="vehicleSelect" required>
+                                        <option value="">-- Pilih Kendaraan --</option>
+                                    </select>
+                                </div>
+                                <div class="vehicle-capacity-display" id="capacityDisplay"></div>
+                                <div class="form-group">
+                                    <label for="actualWeight">Berat Actual (kg):</label>
+                                    <input type="number" id="actualWeight" min="0" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkLocation">Lokasi Pemeriksaan:</label>
+                                    <input type="text" id="checkLocation" placeholder="Nama jalan/lokasi" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Lakukan Pemeriksaan</button>
+                            </form>
+                        </div>
+
+                        <!-- Method 2: Enter Plate Number -->
+                        <div id="plateMethod" class="check-method">
+                            <form id="checkPlateForm">
+                                <div class="form-group">
+                                    <label for="plateInput">Nomor Plat:</label>
+                                    <input type="text" id="plateInput" placeholder="Contoh: B 1234 XYZ" required>
+                                </div>
+                                <button type="button" class="btn btn-secondary" onclick="searchVehicleByPlate()">Cari</button>
+                                <div id="plateSearchResult"></div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Check Result -->
+                    <div id="checkResultSection" class="check-result-section" style="display: none;">
+                        <h2>Hasil Pemeriksaan</h2>
+                        <div id="checkResultContent"></div>
+                    </div>
+                </div>
+
+                <!-- Routes Page -->
+                <div id="routesPage" class="page">
+                    <h1>Rute Aman untuk Kendaraan Overload</h1>
+                    <div class="routes-container">
+                        <div class="routes-sidebar">
+                            <div class="form-group">
+                                <label for="vehicleWeightFilter">Berat Kendaraan (kg):</label>
+                                <input type="number" id="vehicleWeightFilter" min="0" placeholder="Masukkan berat" required>
+                                <button class="btn btn-primary" onclick="filterSafeRoutes()">Cari Rute Aman</button>
+                            </div>
+                            <div id="routesList"></div>
+                        </div>
+                        <div class="routes-map">
+                            <div id="map"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Page -->
+                <div id="historyPage" class="page">
+                    <h1>Riwayat Pemeriksaan</h1>
+                    <div id="checkHistoryList"></div>
+                </div>
+
+                <!-- Profile Page -->
+                <div id="profilePage" class="page">
+                    <h1>Profil Pengguna</h1>
+                    <div class="profile-form">
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="profileName">Nama:</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email:</label>
+                                <input type="email" id="profileEmail" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="profilePhone">No. Telepon:</label>
+                                <input type="tel" id="profilePhone">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileCompany">Perusahaan:</label>
+                                <input type="text" id="profileCompany">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Simpan Profil</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Vehicle Modal -->
+    <div id="vehicleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVehicleModal()">&times;</span>
+            <h2>Tambah Kendaraan Baru</h2>
+            <form id="addVehicleForm">
+                <div class="form-group">
+                    <label for="plateNumber">Nomor Plat:</label>
+                    <input type="text" id="plateNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleType">Tipe Kendaraan:</label>
+                    <select id="vehicleType" required>
+                        <option value="">-- Pilih Tipe --</option>
+                        <option value="truck">Truk</option>
+                        <option value="bus">Bus</option>
+                        <option value="van">Van</option>
+                        <option value="car">Mobil</option>
+                        <option value="motorcycle">Motor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="brand">Merek:</label>
+                    <input type="text" id="brand" required>
+                </div>
+                <div class="form-group">
+                    <label for="year">Tahun:</label>
+                    <input type="number" id="year" min="1990" max="2099" required>
+                </div>
+                <div class="form-group">
+                    <label for="capacity">Kapasitas Berat (kg):</label>
+                    <input type="number" id="capacity" min="0" step="100" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Tambah Kendaraan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

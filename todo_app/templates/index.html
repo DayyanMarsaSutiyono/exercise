@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO List Mahasiswa</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <main class="app-shell">
+        <header>
+            <h1>TODO List Mahasiswa</h1>
+            <p>Kelola tugas kuliah dari perangkat apa saja di jaringan lokal.</p>
+        </header>
+
+        <section class="input-panel">
+            <input id="task-input" type="text" placeholder="Tambah tugas baru..." autofocus />
+            <button id="add-button">Tambah</button>
+        </section>
+
+        <section class="task-count">
+            <span id="task-counter">Memuat tugas...</span>
+        </section>
+
+        <section id="tasks" class="tasks"></section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
